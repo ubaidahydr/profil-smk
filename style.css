@@ -1,0 +1,524 @@
+/* style.css */
+/* ===== RESET & GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  background: #f9fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== NAVBAR ===== */
+header {
+  background: #0b2b5c;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  height: 42px;
+  width: auto;
+}
+
+.school-name {
+  color: white;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s, border-bottom 0.2s;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links li a:hover {
+  color: #facc15;
+  border-bottom-color: #facc15;
+}
+
+.hamburger {
+  display: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: linear-gradient(145deg, #e6f0ff, #ffffff);
+  padding: 50px 20px;
+  gap: 30px;
+}
+
+.hero-content {
+  flex: 1 1 400px;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  color: #0b2b5c;
+  margin-bottom: 8px;
+}
+
+.slogan {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 16px;
+}
+
+.desc {
+  font-size: 1.05rem;
+  color: #334155;
+  margin-bottom: 24px;
+}
+
+.btn-hero {
+  display: inline-block;
+  background: #0b2b5c;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.btn-hero:hover {
+  background: #1e3a8a;
+  transform: scale(1.02);
+}
+
+.hero-image {
+  flex: 1 1 300px;
+  text-align: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== PROFIL ===== */
+.profil {
+  background: white;
+  padding: 60px 0;
+}
+
+.profil h2,
+.program h2,
+.guru h2,
+.galeri h2,
+.kontak h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: #0b2b5c;
+  position: relative;
+}
+
+.profil h2::after,
+.program h2::after,
+.guru h2::after,
+.galeri h2::after,
+.kontak h2::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: #facc15;
+  margin: 10px auto 0;
+  border-radius: 4px;
+}
+
+.profil-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.profil-info {
+  flex: 2 1 300px;
+  background: #f8fafc;
+  padding: 24px 28px;
+  border-radius: 16px;
+}
+
+.profil-info p {
+  margin-bottom: 10px;
+}
+
+.visi-misi {
+  flex: 3 1 400px;
+  background: #006bd6;
+  padding: 24px 28px;
+  border-radius: 16px;
+}
+
+.visi-misi h3 {
+  color: #0b2b5c;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.visi-misi ul {
+  list-style: square;
+  padding-left: 22px;
+  margin-top: 6px;
+}
+
+.visi-misi ul li {
+  margin-bottom: 6px;
+}
+
+/* ===== PROGRAM ===== */
+.program {
+  background: #f1f5f9;
+  padding: 60px 0;
+}
+
+.program-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.program-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 20px 28px;
+  flex: 1 1 240px;
+  max-width: 280px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.program-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.card-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.program-card h3 {
+  color: #0b2b5c;
+  margin-bottom: 6px;
+}
+
+/* ===== GURU ===== */
+.guru {
+  background: white;
+  padding: 60px 0;
+}
+
+.guru-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.guru-card {
+  background: #f8fafc;
+  border-radius: 24px;
+  padding: 20px 20px 24px;
+  text-align: center;
+  flex: 1 1 180px;
+  max-width: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s;
+}
+
+.guru-card:hover {
+  transform: scale(1.02);
+}
+
+.guru-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 14px;
+  border: 4px solid #e2e8f0;
+}
+
+.guru-card h4 {
+  color: #0b2b5c;
+  margin-bottom: 4px;
+}
+
+.guru-card p {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* ===== GALERI ===== */
+.galeri {
+  background: #f1f5f9;
+  padding: 60px 0;
+}
+
+.galeri-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.galeri-container img {
+  width: 180px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.galeri-container img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* ===== KONTAK ===== */
+.kontak {
+  background: white;
+  padding: 60px 0;
+}
+
+.kontak-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  background: #f8fafc;
+  padding: 40px 30px;
+  border-radius: 28px;
+}
+
+.kontak-info {
+  flex: 1 1 240px;
+}
+
+.kontak-info p {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kontak-info i {
+  width: 24px;
+  color: #0b2b5c;
+}
+
+.sosial {
+  display: flex;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.sosial a {
+  color: #0b2b5c;
+  font-size: 1.8rem;
+  transition: color 0.2s;
+}
+
+.sosial a:hover {
+  color: #2563eb;
+}
+
+.kontak-form {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kontak-form input,
+.kontak-form textarea {
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 40px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: white;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.kontak-form input:focus,
+.kontak-form textarea:focus {
+  outline: none;
+  border-color: #0b2b5c;
+  box-shadow: 0 0 0 3px rgba(11, 43, 92, 0.1);
+}
+
+.kontak-form button {
+  background: #0b2b5c;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.kontak-form button:hover {
+  background: #1e3a8a;
+  transform: scale(1.01);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0b2b5c;
+  color: #cbd5e1;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content p {
+  margin-bottom: 4px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #0b2b5c;
+    padding: 16px 0 20px;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 16px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-image {
+    flex: 1 1 auto;
+  }
+
+  .profil-grid {
+    flex-direction: column;
+  }
+
+  .program-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .program-card {
+    max-width: 320px;
+    width: 100%;
+  }
+
+  .guru-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .guru-card {
+    max-width: 260px;
+    width: 100%;
+  }
+
+  .galeri-container {
+    gap: 12px;
+  }
+
+  .galeri-container img {
+    width: 140px;
+    height: 120px;
+  }
+
+  .kontak-wrapper {
+    flex-direction: column;
+    padding: 24px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .galeri-container img {
+    width: 100%;
+    height: auto;
+    max-width: 280px;
+  }
+
+  .logo .school-name {
+    font-size: 1rem;
+  }
+}

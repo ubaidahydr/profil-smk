@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Sekolah · SMK Darus Sa'adah</title>
+    <!-- Font Awesome (ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET & VARIABEL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a6d3b;
+            --primary-light: #2e8b57;
+            --primary-dark: #0f4a28;
+            --primary-bg: #f0f7f2;
+            --white: #ffffff;
+            --gray: #f5f9f6;
+            --text: #1a2e1f;
+            --text-light: #4a6b52;
+            --shadow: 0 8px 32px rgba(26, 109, 59, 0.12);
+            --radius: 20px;
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --gold: #c9a84c;
+            --gold-light: #f0e0b8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== ANIMASI ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(2deg);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(26, 109, 59, 0.10);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(26, 109, 59, 0.20);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes rotateIcon {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceEmoji {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.1);
+            }
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                border-color: transparent;
+            }
+            50% {
+                border-color: var(--primary);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.88);
+            transition: all var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 30px rgba(26, 109, 59, 0.08);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+            transition: transform var(--transition);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .logo-img:hover {
+            transform: rotate(-6deg) scale(1.05);
+            animation-play-state: paused;
+        }
+
+        .school-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            letter-spacing: -0.3px;
+        }
+
+        .school-name span {
+            color: var(--primary-light);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color var(--transition);
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: var(--primary);
+            transition: width var(--transition);
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+            transition: transform var(--transition);
+        }
+
+        .hamburger:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 140px 24px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 90vh;
+            background: linear-gradient(135deg, #f0f7f2 0%, #ffffff 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(26, 109, 59, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.9s ease forwards;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-light);
+            position: relative;
+        }
+
+        .hero-content h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(46, 139, 87, 0.15);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .slogan {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .slogan .emoji {
+            display: inline-block;
+            animation: bounceEmoji 2s ease-in-out infinite;
+        }
+
+        .desc {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 480px;
+            margin-bottom: 28px;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(26, 109, 59, 0.20);
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-hero:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(26, 109, 59, 0.30);
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+
+        .hero-image {
+            animation: slideInRight 0.9s ease forwards;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 520px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform var(--transition);
+            border: 4px solid var(--white);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02) rotate(-0.5deg);
+        }
+
+        /* Floating decorative emoji */
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatSlow 6s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .floating-emoji:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .floating-emoji:nth-child(2) {
+            bottom: 15%;
+            right: 8%;
+            animation-delay: 1.5s;
+            font-size: 2.5rem;
+        }
+        .floating-emoji:nth-child(3) {
+            top: 50%;
+            left: -5%;
+            animation-delay: 3s;
+            font-size: 1.8rem;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        section h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--primary);
+            margin: 12px auto 0;
+            border-radius: 4px;
+            animation: pulseGlow 3s infinite;
+        }
+
+        section h2 .emoji {
+            display: inline-block;
+            animation: bounceEmoji 2.5s ease-in-out infinite;
+        }
+
+        /* ===== PROFIL ===== */
+        .profil {
+            padding: 80px 0;
+            background: var(--primary-bg);
+        }
+
+        .profil-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--white);
+            padding: 48px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profil-grid::before {
+            content: '🏫';
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            font-size: 8rem;
+            opacity: 0.05;
+            pointer-events: none;
+            animation: spinSlow 30s linear infinite;
+        }
+
+        .profil-grid:hover {
+            box-shadow: 0 12px 48px rgba(26, 109, 59, 0.10);
+        }
+
+        .profil-info p {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .profil-info strong {
+            color: var(--primary-dark);
+        }
+
+        .visi-misi h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-top: 16px;
+        }
+
+        .visi-misi h3:first-of-type {
+            margin-top: 0;
+        }
+
+        .visi-misi ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .visi-misi ul li {
+            padding: 8px 0 8px 28px;
+            position: relative;
+        }
+
+        .visi-misi ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ===== PROGRAM ===== */
+        .program {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .program-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .program-card {
+            background: var(--gray);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(26, 109, 59, 0.06);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
+        }
+
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(26, 109, 59, 0.10);
+            border-color: var(--primary-light);
+        }
+
+        .program-card .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform var(--transition);
+        }
+
+        .program-card:hover .card-img {
+            transform: scale(1.03);
+        }
+
+        .program-card .card-content {
+            padding: 24px 28px 28px;
+            position: relative;
+        }
+
+        .program-card .card-content .card-emoji {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.15;
+            transition: all var(--transition);
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .program-card:hover .card-emoji {
+            opacity: 0.4;
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .program-card .card-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            transition: all var(--transition);
+        }
+
+        .program-card:hover .card-icon {
+            background: var(--primary);
+            color: var(--white);
+            transform: rotate(6deg) scale(1.08);
+        }
+
+        .program-card h3 {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .program-card .badge {
+            display: inline-block;
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .program-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .program-card .card-footer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(26, 109, 59, 0.08);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .program-card .card-footer span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .program-card .card-footer span i {
+            color: var(--primary);
+        }
+
+        /* ===== GURU ===== */
+        .guru {
+            padding: 80px 0;
+            background: var(--primary-bg);
+        }
+
+        .guru-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .guru-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            text-align: center;
+            padding: 32px 20px 28px;
+            transition: all var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(26, 109, 59, 0.06);
+            position: relative;
+        }
+
+        .guru-card::after {
+            content: '👨‍🏫';
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            font-size: 1.8rem;
+            opacity: 0.08;
+            transition: all var(--transition);
+        }
+
+        .guru-card:hover::after {
+            opacity: 0.2;
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        .guru-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(26, 109, 59, 0.08);
+        }
+
+        .guru-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-bg);
+            transition: all var(--transition);
+            margin-bottom: 12px;
+        }
+
+        .guru-card:hover img {
+            border-color: var(--primary);
+            transform: scale(1.04);
+        }
+
+        .guru-card h4 {
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .guru-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== GALERI ===== */
+        .galeri {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .galeri-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .galeri-container .galeri-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+
+        .galeri-container .galeri-item::after {
+            content: '📸';
+            position: absolute;
+            bottom: 12px;
+            right: 14px;
+            font-size: 1.6rem;
+            opacity: 0;
+            transition: all var(--transition);
+            transform: translateY(10px);
+        }
+
+        .galeri-container .galeri-item:hover::after {
+            opacity: 0.5;
+            transform: translateY(0);
+        }
+
+        .galeri-container img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: all var(--transition);
+            border: 3px solid transparent;
+        }
+
+        .galeri-container .galeri-item:hover img {
+            transform: scale(1.04);
+            border-color: var(--primary);
+            box-shadow: 0 8px 32px rgba(26, 109, 59, 0.12);
+        }
+
+        /* ===== KONTAK ===== */
+        .kontak {
+            padding: 80px 0;
+            background: var(--primary-bg);
+        }
+
+        .kontak-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--white);
+            padding: 48px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kontak-wrapper::before {
+            content: '💬';
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            font-size: 6rem;
+            opacity: 0.04;
+            pointer-events: none;
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        .kontak-info p {
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kontak-info i {
+            color: var(--primary);
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .sosial {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .sosial a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .sosial a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(26, 109, 59, 0.20);
+        }
+
+        .kontak-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .kontak-form input,
+        .kontak-form textarea {
+            padding: 14px 18px;
+            border: 2px solid #e8efe9;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: all var(--transition);
+            font-family: inherit;
+            background: var(--gray);
+        }
+
+        .kontak-form input:focus,
+        .kontak-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 109, 59, 0.08);
+            background: var(--white);
+        }
+
+        .kontak-form button {
+            padding: 14px 32px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(26, 109, 59, 0.15);
+        }
+
+        .kontak-form button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(26, 109, 59, 0.25);
+        }
+
+        .kontak-form button i {
+            margin-right: 8px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 32px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '✨';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: spinSlow 20s linear infinite;
+        }
+
+        footer::after {
+            content: '🌟';
+            position: absolute;
+            top: 30%;
+            right: 10%;
+            font-size: 2.5rem;
+            opacity: 0.1;
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+
+        .footer-content p {
+            margin: 4px 0;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content p:first-child {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 120px;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .desc {
+                margin: 0 auto 28px;
+                max-width: 100%;
+            }
+
+            .profil-grid,
+            .kontak-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .program-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .guru-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .galeri-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .floating-emoji {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px 24px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+                gap: 16px;
+                border-top: 2px solid var(--primary-bg);
+            }
+
+            .nav-links.active {
+                display: flex;
+                animation: fadeInUp 0.3s ease forwards;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+
+            .slogan {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .program-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .guru-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .galeri-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .profil-grid,
+            .kontak-wrapper {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .galeri-container {
+                grid-template-columns: 1fr;
+            }
+
+            .school-name {
+                font-size: 1rem;
+            }
+
+            .logo-img {
+                width: 38px;
+                height: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header id="header">
+        <div class="navbar container">
+            <div class="logo">
+                <img src="logo smk.jpg" alt="Logo Sekolah" class="logo-img" />
+                <span class="school-name">SMK <span>Darus Sa'adah</span></span>
+            </div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#guru">Guru</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section id="home" class="hero container">
+            <div class="hero-content">
+                <h1>SMK <span>Darus Sa'adah</span></h1>
+                <p class="slogan">
+                    <span class="emoji">🚀</span> “Membangun Generasi Inovatif &amp; Berkarakter” <span class="emoji">💡</span>
+                </p>
+                <p class="desc">
+                    SMK Darus Sa'adah adalah sekolah menengah kejuruan unggulan yang siap mencetak lulusan profesional
+                    di bidang ilmu teknologi, dan desain komunikasi.
+                </p>
+                <a href="#profil" class="btn-hero">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <img src="gedung smk.webp" alt="Gedung Sekolah" />
+                <span class="floating-emoji">🏆</span>
+                <span class="floating-emoji">🎓</span>
+                <span class="floating-emoji">📚</span>
+            </div>
+        </section>
+
+        <!-- ===== PROFIL ===== -->
+        <section id="profil" class="profil">
+            <div class="container">
+                <h2><span class="emoji">📖</span> Profil Sekolah</h2>
+                <div class="profil-grid animate-on-scroll">
+                    <div class="profil-info">
+                        <p><strong>Nama:</strong> SMK Darus Sa'adah</p>
+                        <p><strong>Tahun Berdiri:</strong> 2017</p>
+                        <p><strong>Alamat:</strong> Jl. Alternatif Sentul No. 38, RT 06/RW 07, Desa Cijujung, Kecamatan Sukaraja, Kabupaten Bogor, Jawa Barat 16710</p>
+                        <p><strong>Deskripsi:</strong> SMK Darus Sa'adah berkomitmen memberikan pendidikan vokasi berbasis proyek,
+                        mengintegrasikan teknologi dan kewirausahaan untuk membekali siswa dengan keterampilan abad 21.</p>
+                    </div>
+                    <div class="visi-misi">
+                        <h3>🎯 Visi</h3>
+                        <p>Menjadi pusat pendidikan vokasi yang unggul, kreatif, dan berdaya saing global.</p>
+                        <h3>📌 Misi</h3>
+                        <ul>
+                            <li>Menyelenggarakan pembelajaran berbasis industri dan teknologi terkini.</li>
+                            <li>Mengembangkan jiwa kewirausahaan dan kepemimpinan pada siswa.</li>
+                            <li>Membangun karakter disiplin, kerja keras, dan integritas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROGRAM / JURUSAN ===== -->
+        <section id="program" class="program">
+            <div class="container">
+                <h2><span class="emoji">⚡</span> Program &amp; Jurusan</h2>
+                <div class="program-container">
+                    <!-- RPL -->
+                    <div class="program-card animate-on-scroll">
+                        <img src="download (1).jpg" alt="RPL" class="card-img" />
+                        <div class="card-content">
+                            <span class="card-emoji">💻</span>
+                            <div class="card-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <span class="badge">🔥 Jurusan Unggulan</span>
+                            <h3>Rekayasa Perangkat Lunak</h3>
+                            <p>Mempelajari pengembangan aplikasi, web, dan mobile dengan metode agile. Siswa dibekali kemampuan programming, database, dan project management.</p>
+                            <div class="card-footer">
+                                <span><i class="fas fa-clock"></i> 4 Tahun</span>
+                                <span><i class="fas fa-certificate"></i> Sertifikasi BNSP</span>
+                                <span><i class="fas fa-briefcase"></i> Kerjasama Industri</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DKV -->
+                    <div class="program-card animate-on-scroll" style="transition-delay:0.15s">
+                        <img src="CRAFTIQ - union programme poster.jpg" alt="DKV" class="card-img" />
+                        <div class="card-content">
+                            <span class="card-emoji">🎨</span>
+                            <div class="card-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <span class="badge">✨ Jurusan Kreatif</span>
+                            <h3>Desain Komunikasi Visual</h3>
+                            <p>Kreatif dalam desain grafis, multimedia, dan branding digital. Siswa menguasai Adobe Creative Suite, UI/UX design, dan motion graphics.</p>
+                            <div class="card-footer">
+                                <span><i class="fas fa-clock"></i> 4 Tahun</span>
+                                <span><i class="fas fa-certificate"></i> Sertifikasi BNSP</span>
+                                <span><i class="fas fa-palette"></i> Portofolio Digital</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GURU ===== -->
+        <section id="guru" class="guru">
+            <div class="container">
+                <h2><span class="emoji">👨‍🏫</span> Tenaga Pendidik</h2>
+                <div class="guru-container">
+                    <div class="guru-card animate-on-scroll">
+                        <img src="WhatsApp Image 2026-09-01 at 12.48.03.jpeg" alt="Guru 1" />
+                        <h4>Bapak Anwar</h4>
+                        <p>Kepala Sekolah</p>
+                    </div>
+                    <div class="guru-card animate-on-scroll" style="transition-delay:0.15s">
+                        <img src="RESA ARYA PUTRA.JPG" alt="Guru 2" />
+                        <h4>Pak Resa Arya Putra</h4>
+                        <p>Guru RPL &amp; Pemrograman</p>
+                    </div>
+                    <div class="guru-card animate-on-scroll" style="transition-delay:0.3s">
+                        <img src="WhatsApp Image 2026-09-02 at 11.49.47.jpeg" alt="Guru 3" />
+                        <h4>Pak Asep</h4>
+                        <p>Guru Desain &amp; Multimedia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALERI ===== -->
+        <section id="galeri" class="galeri">
+            <div class="container">
+                <h2><span class="emoji">🖼️</span> Galeri Sekolah</h2>
+                <div class="galeri-container">
+                    <div class="galeri-item animate-on-scroll"><img src="galery 1.webp" alt="Galeri 1" /></div>
+                    <div class="galeri-item animate-on-scroll" style="transition-delay:0.1s"><img src="galery 2.webp" alt="Galeri 2" /></div>
+                    <div class="galeri-item animate-on-scroll" style="transition-delay:0.2s"><img src="galeri 3.webp" alt="Galeri 3" /></div>
+                    <div class="galeri-item animate-on-scroll" style="transition-delay:0.3s"><img src="galeri 4.webp" alt="Galeri 4" /></div>
+                    <div class="galeri-item animate-on-scroll" style="transition-delay:0.4s"><img src="galeri 5.webp" alt="Galeri 5" /></div>
+                    <div class="galeri-item animate-on-scroll" style="transition-delay:0.5s"><img src="galeri 6.webp" alt="Galeri 6" /></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== KONTAK ===== -->
+        <section id="kontak" class="kontak">
+            <div class="container">
+                <h2><span class="emoji">📞</span> Kontak Kami</h2>
+                <div class="kontak-wrapper animate-on-scroll">
+                    <div class="kontak-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Jl. Alternatif Sentul No. 38, RT.06/RW.07, Desa Cijujung, Kecamatan Sukaraja, Kabupaten Bogor, Jawa Barat 16710</p>
+                        <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                        <p><i class="fas fa-envelope"></i> info@smkdarussadah.sch.id</p>
+                        <div class="sosial">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <form class="kontak-form" id="contactForm">
+                        <input type="text" placeholder="Nama" required />
+                        <input type="email" placeholder="Email" required />
+                        <textarea rows="4" placeholder="Pesan" required></textarea>
+                        <button type="submit"><i class="fas fa-paper-plane"></i> Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 SMK Darus Sa'adah · All rights reserved.</p>
+            <p>Website Profil Sekolah — Praktikum Pemrograman Web</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close nav on link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll effect header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Terkirim! ✓';
+            btn.style.background = '#1a6d3b';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+                this.reset();
+            }, 2500);
+        });
+    </script>
+
+</body>
+</html>
